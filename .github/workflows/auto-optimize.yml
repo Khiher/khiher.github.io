@@ -1,0 +1,58 @@
+# Runs the Viking Vengeance optimizer ~1 hour before each event (see scripts/auto-optimize.mjs, docs/SETUP.md).
+# Note: GitHub's cron is best effort and is often delayed 5–15 minutes (more at busy times), and scheduled
+# workflows are paused after 60 days without repository activity. The admin page also auto-runs as a fallback
+# while an admin has it open.
+name: Auto-optimize Viking Vengeance
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Compute but do not write'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-optimize
+  cancel-in-progress: false
+
+jobs:
+  auto-optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - name: Check secret
+        id: check
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::notice::FIREBASE_SERVICE_ACCOUNT secret is not set — nothing to do (see docs/SETUP.md)."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.configured == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.configured == 'true'
+        with:
+          node-version: 24
+
+      - name: Install script dependencies
+        if: steps.check.outputs.configured == 'true'
+        working-directory: scripts
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+
+      - name: Run auto-optimize
+        if: steps.check.outputs.configured == 'true'
+        working-directory: scripts
+        run: node auto-optimize.mjs ${{ inputs.dry_run && '--dry-run' || '' }}

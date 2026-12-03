@@ -1,0 +1,1706 @@
+{
+  "title": "Half the alliance offline",
+  "description": "24 players, exactly half online. assumeAllOnline is false, so Hero waves 7/14/17 only hit the 12 online cities.",
+  "difficulty": 10,
+  "assumptions": {
+    "assumeAllOnline": false
+  },
+  "expect": "Offline cities need a smaller garrison (no Hero waves) and are worth fewer points, so online cities get priority when strength is short (at difficulty 10 everything holds; run with --difficulty 14 to see the prioritization). Offline cities’ points never include waves 7/14/17. The per-city required value should be visibly lower for offline owners with the same profile.",
+  "players": [
+    {
+      "id": "o01",
+      "name": "Wulf Waffle",
+      "marchQueue": 5,
+      "marchSize": 155000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 4,
+          "count": 345600
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 230400
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 4,
+          "count": 147900
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 98600
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 4,
+          "count": 268600
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 179000
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 293.4,
+            "def": 350.7,
+            "let": 246.9,
+            "hp": 277.9
+          },
+          "cav": {
+            "atk": 275.8,
+            "def": 287,
+            "let": 245.6,
+            "hp": 267
+          },
+          "arc": {
+            "atk": 294.4,
+            "def": 316,
+            "let": 277.1,
+            "hp": 254.4
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Zoe",
+            "lv": [
+              5,
+              4,
+              5
+            ],
+            "widget": 8,
+            "stars": 5
+          },
+          "cav": {
+            "hero": "Jabel",
+            "lv": [
+              4,
+              5,
+              5
+            ],
+            "widget": 9,
+            "stars": 4
+          },
+          "arc": {
+            "hero": "Marlin",
+            "lv": [
+              5,
+              5,
+              4
+            ],
+            "widget": 7,
+            "stars": 4
+          }
+        },
+        "source": "manual",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o02",
+      "name": "Yrsa Yodel",
+      "marchQueue": 5,
+      "marchSize": 170000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 2,
+          "count": 505300
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 336800
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 2,
+          "count": 273000
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 182000
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 2,
+          "count": 223800
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 149200
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 322.4,
+            "def": 353.8,
+            "let": 265.7,
+            "hp": 281.8
+          },
+          "cav": {
+            "atk": 333,
+            "def": 340.4,
+            "let": 267.3,
+            "hp": 307
+          },
+          "arc": {
+            "atk": 346.6,
+            "def": 336.9,
+            "let": 264.6,
+            "hp": 301.5
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Alcar",
+            "lv": [
+              5,
+              4,
+              4
+            ],
+            "widget": 5,
+            "stars": 5
+          },
+          "cav": {
+            "hero": "Margot",
+            "lv": [
+              5,
+              4,
+              5
+            ],
+            "widget": 9,
+            "stars": 4
+          },
+          "arc": {
+            "hero": "Vivian",
+            "lv": [
+              4,
+              5,
+              4
+            ],
+            "widget": 10,
+            "stars": 4
+          }
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o03",
+      "name": "Brynja Bagel",
+      "marchQueue": 5,
+      "marchSize": 195000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 3,
+          "count": 290700
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 193800
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 3,
+          "count": 147500
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 98300
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 3,
+          "count": 227800
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 151800
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 288.3,
+            "def": 356.9,
+            "let": 233.3,
+            "hp": 299.7
+          },
+          "cav": {
+            "atk": 282.1,
+            "def": 339.5,
+            "let": 254.5,
+            "hp": 254.5
+          },
+          "arc": {
+            "atk": 309.3,
+            "def": 319.6,
+            "let": 264.5,
+            "hp": 277.6
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Eric",
+            "lv": [
+              4,
+              4,
+              5
+            ],
+            "widget": 5,
+            "stars": 5
+          },
+          "cav": {
+            "hero": "Margot",
+            "lv": [
+              5,
+              5,
+              4
+            ],
+            "widget": 6,
+            "stars": 5
+          },
+          "arc": {
+            "hero": "Marlin",
+            "lv": [
+              4,
+              4,
+              5
+            ],
+            "widget": 6,
+            "stars": 5
+          }
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o04",
+      "name": "Dag Doodle",
+      "marchQueue": 5,
+      "marchSize": 195000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 1,
+          "count": 275700
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 183800
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 1,
+          "count": 156200
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 104100
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 1,
+          "count": 180100
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 120100
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 309.5,
+            "def": 336.9,
+            "let": 254.9,
+            "hp": 295.9
+          },
+          "cav": {
+            "atk": 299.5,
+            "def": 314.3,
+            "let": 274.8,
+            "hp": 275.9
+          },
+          "arc": {
+            "atk": 327.3,
+            "def": 306,
+            "let": 280.9,
+            "hp": 251.6
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Amadeus",
+            "lv": [
+              4,
+              4,
+              5
+            ],
+            "widget": 7,
+            "stars": 5
+          },
+          "cav": {
+            "hero": "Margot",
+            "lv": [
+              5,
+              5,
+              4
+            ],
+            "widget": 10,
+            "stars": 5
+          },
+          "arc": {
+            "hero": "Saul",
+            "lv": [
+              5,
+              4,
+              5
+            ],
+            "widget": 7,
+            "stars": 5
+          }
+        },
+        "source": "manual",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o05",
+      "name": "Eir Earmuff",
+      "marchQueue": 5,
+      "marchSize": 130000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 0,
+          "count": 84000
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 196100
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 0,
+          "count": 48800
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 113800
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 0,
+          "count": 77200
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 180100
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 231,
+            "def": 250.4,
+            "let": 203.4,
+            "hp": 224.5
+          },
+          "cav": {
+            "atk": 243.6,
+            "def": 256.2,
+            "let": 188.1,
+            "hp": 199.6
+          },
+          "arc": {
+            "atk": 224.3,
+            "def": 243.2,
+            "let": 209,
+            "hp": 200.5
+          }
+        },
+        "heroes": {
+          "inf": null,
+          "cav": {
+            "hero": "Petra",
+            "lv": [
+              3,
+              2,
+              2
+            ]
+          },
+          "arc": {
+            "hero": "Jaeger",
+            "lv": [
+              5,
+              5,
+              2
+            ]
+          }
+        },
+        "source": "manual",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o06",
+      "name": "Finn Fumble",
+      "marchQueue": 5,
+      "marchSize": 110000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 306000
+        },
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 76500
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 153500
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 38400
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 184500
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 46100
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 188.8,
+            "def": 215.1,
+            "let": 154.3,
+            "hp": 169.5
+          },
+          "cav": {
+            "atk": 180.6,
+            "def": 184.7,
+            "let": 158.2,
+            "hp": 163.5
+          },
+          "arc": {
+            "atk": 189.1,
+            "def": 172.1,
+            "let": 164.4,
+            "hp": 161.4
+          }
+        },
+        "heroes": {
+          "inf": null,
+          "cav": {
+            "hero": "Chenko",
+            "lv": [
+              4,
+              3,
+              4
+            ]
+          },
+          "arc": null
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o07",
+      "name": "Geir Goose",
+      "marchQueue": 5,
+      "marchSize": 115000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 168700
+        },
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 42200
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 82400
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 20600
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 100900
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 25200
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o08",
+      "name": "Hakon Hiccup",
+      "marchQueue": 5,
+      "marchSize": 100000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 0,
+          "count": 70100
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 163500
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 0,
+          "count": 43200
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 100800
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 0,
+          "count": 36700
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 85700
+        }
+      ],
+      "maximizePersonal": true,
+      "online": false,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o09",
+      "name": "Inga Igloo",
+      "marchQueue": 4,
+      "marchSize": 110000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 0,
+          "count": 55100
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 128600
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 0,
+          "count": 26700
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 62300
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 0,
+          "count": 48700
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 113600
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 263.9,
+            "def": 300.4,
+            "let": 206.3,
+            "hp": 219.4
+          },
+          "cav": {
+            "atk": 220.6,
+            "def": 247.8,
+            "let": 211.1,
+            "hp": 215.5
+          },
+          "arc": {
+            "atk": 244.9,
+            "def": 246,
+            "let": 225.7,
+            "hp": 204.4
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Helga",
+            "lv": [
+              5,
+              5,
+              1
+            ]
+          },
+          "cav": null,
+          "arc": null
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o10",
+      "name": "Jorund Jelly",
+      "marchQueue": 4,
+      "marchSize": 90000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 165100
+        },
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 165100
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 72500
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 72500
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 99900
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 99900
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 178.3,
+            "def": 219.3,
+            "let": 154.8,
+            "hp": 170.8
+          },
+          "cav": {
+            "atk": 190.3,
+            "def": 182,
+            "let": 155.2,
+            "hp": 152.9
+          },
+          "arc": {
+            "atk": 178.5,
+            "def": 202.4,
+            "let": 152.6,
+            "hp": 172.2
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Howard",
+            "lv": [
+              3,
+              5,
+              4
+            ]
+          },
+          "cav": {
+            "hero": "Thrud",
+            "lv": [
+              4,
+              4,
+              4
+            ]
+          },
+          "arc": {
+            "hero": "Diana",
+            "lv": [
+              4,
+              5,
+              3
+            ]
+          }
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o11",
+      "name": "Kolbein Kazoo",
+      "marchQueue": 5,
+      "marchSize": 100000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 177500
+        },
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 44400
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 79700
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 19900
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 138800
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 34700
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o12",
+      "name": "Lodin Lollipop",
+      "marchQueue": 5,
+      "marchSize": 95000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 0,
+          "count": 48300
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 112600
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 0,
+          "count": 32100
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 74800
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 0,
+          "count": 44200
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 103100
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o13",
+      "name": "Mord Marshmallow",
+      "marchQueue": 5,
+      "marchSize": 115000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 102200
+        },
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 102200
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 43300
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 43300
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 82000
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 82000
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 238.6,
+            "def": 243.3,
+            "let": 172,
+            "hp": 190.6
+          },
+          "cav": {
+            "atk": 206.1,
+            "def": 236,
+            "let": 174.2,
+            "hp": 181.3
+          },
+          "arc": {
+            "atk": 221.2,
+            "def": 223.3,
+            "let": 204.3,
+            "hp": 195.9
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Alcar",
+            "lv": [
+              4,
+              2,
+              3
+            ]
+          },
+          "cav": {
+            "hero": "Fahd",
+            "lv": [
+              5,
+              4,
+              2
+            ]
+          },
+          "arc": null
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o14",
+      "name": "Nanna Noodle",
+      "marchQueue": 4,
+      "marchSize": 120000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T10",
+          "tg": 0,
+          "count": 55900
+        },
+        {
+          "type": "inf",
+          "tier": "T9",
+          "tg": 0,
+          "count": 130500
+        },
+        {
+          "type": "cav",
+          "tier": "T10",
+          "tg": 0,
+          "count": 32900
+        },
+        {
+          "type": "cav",
+          "tier": "T9",
+          "tg": 0,
+          "count": 76700
+        },
+        {
+          "type": "arc",
+          "tier": "T10",
+          "tg": 0,
+          "count": 37200
+        },
+        {
+          "type": "arc",
+          "tier": "T9",
+          "tg": 0,
+          "count": 86900
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 229.7,
+            "def": 241,
+            "let": 193.7,
+            "hp": 213.1
+          },
+          "cav": {
+            "atk": 211.7,
+            "def": 257,
+            "let": 196.5,
+            "hp": 198.4
+          },
+          "arc": {
+            "atk": 247,
+            "def": 232.8,
+            "let": 207,
+            "hp": 207.8
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Triton",
+            "lv": [
+              3,
+              5,
+              1
+            ]
+          },
+          "cav": null,
+          "arc": null
+        },
+        "source": "manual",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o15",
+      "name": "Otkel Otter",
+      "marchQueue": 4,
+      "marchSize": 58000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 127600
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 95000
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 99400
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o16",
+      "name": "Ragna Radish",
+      "marchQueue": 4,
+      "marchSize": 40000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 89100
+        },
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 59400
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 39300
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 26200
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 43200
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 28800
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o17",
+      "name": "Skeggi Sock",
+      "marchQueue": 4,
+      "marchSize": 59000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 88900
+        },
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 59300
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 40400
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 27000
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 42800
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 28600
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 78.2,
+            "def": 88.6,
+            "let": 62.4,
+            "hp": 77.1
+          },
+          "cav": {
+            "atk": 79.2,
+            "def": 87.7,
+            "let": 70.7,
+            "hp": 74.6
+          },
+          "arc": {
+            "atk": 79.3,
+            "def": 83,
+            "let": 76.1,
+            "hp": 67
+          }
+        },
+        "heroes": {
+          "inf": null,
+          "cav": {
+            "hero": "Edwin",
+            "lv": [
+              2,
+              2,
+              2
+            ]
+          },
+          "arc": null
+        },
+        "source": "manual",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o18",
+      "name": "Tove Turnip",
+      "marchQueue": 4,
+      "marchSize": 36000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 86700
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 49300
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 90000
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 141.9,
+            "def": 161.3,
+            "let": 110.3,
+            "hp": 117.9
+          },
+          "cav": {
+            "atk": 133.8,
+            "def": 140.3,
+            "let": 118.2,
+            "hp": 127
+          },
+          "arc": {
+            "atk": 132.1,
+            "def": 141.2,
+            "let": 113.7,
+            "hp": 113.2
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Seth",
+            "lv": [
+              2,
+              2,
+              2
+            ]
+          },
+          "cav": {
+            "hero": "Edwin",
+            "lv": [
+              3,
+              2,
+              1
+            ]
+          },
+          "arc": {
+            "hero": "Quinn",
+            "lv": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o19",
+      "name": "Ulfar Ukulele",
+      "marchQueue": 3,
+      "marchSize": 69000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 137200
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 91100
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 85700
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o20",
+      "name": "Vigdis Velvet",
+      "marchQueue": 4,
+      "marchSize": 59000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 79500
+        },
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 53000
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 50700
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 33800
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 47400
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 31600
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o21",
+      "name": "Asgeir Applesauce",
+      "marchQueue": 4,
+      "marchSize": 67000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 47100
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 28300
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 27700
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 132.9,
+            "def": 139.1,
+            "let": 97.8,
+            "hp": 124.1
+          },
+          "cav": {
+            "atk": 117.8,
+            "def": 129.9,
+            "let": 107.3,
+            "hp": 120.5
+          },
+          "arc": {
+            "atk": 122.1,
+            "def": 128.5,
+            "let": 111.1,
+            "hp": 116.3
+          }
+        },
+        "heroes": {
+          "inf": null,
+          "cav": {
+            "hero": "Edwin",
+            "lv": [
+              1,
+              1,
+              2
+            ]
+          },
+          "arc": null
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o22",
+      "name": "Bodil Biscuit",
+      "marchQueue": 3,
+      "marchSize": 39000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 79100
+        },
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 52700
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 47400
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 31600
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 52400
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 34900
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "profile": {
+        "stats": {
+          "inf": {
+            "atk": 97.3,
+            "def": 106.3,
+            "let": 73.9,
+            "hp": 81.8
+          },
+          "cav": {
+            "atk": 94,
+            "def": 100.2,
+            "let": 84.4,
+            "hp": 78.3
+          },
+          "arc": {
+            "atk": 100.8,
+            "def": 87.4,
+            "let": 80.1,
+            "hp": 82.2
+          }
+        },
+        "heroes": {
+          "inf": {
+            "hero": "Howard",
+            "lv": [
+              3,
+              3,
+              1
+            ]
+          },
+          "cav": null,
+          "arc": {
+            "hero": "Amane",
+            "lv": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "source": "ocr",
+        "updatedAt": 1764700000000
+      },
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o23",
+      "name": "Cnut Crumpet",
+      "marchQueue": 3,
+      "marchSize": 49000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T8",
+          "tg": 0,
+          "count": 54100
+        },
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 36100
+        },
+        {
+          "type": "cav",
+          "tier": "T8",
+          "tg": 0,
+          "count": 26200
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 17400
+        },
+        {
+          "type": "arc",
+          "tier": "T8",
+          "tg": 0,
+          "count": 31300
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 20900
+        }
+      ],
+      "maximizePersonal": false,
+      "online": false,
+      "notes": "",
+      "updatedAt": 1764700000000
+    },
+    {
+      "id": "o24",
+      "name": "Ragnhild Ironbeard",
+      "marchQueue": 4,
+      "marchSize": 63000,
+      "troops": [
+        {
+          "type": "inf",
+          "tier": "T7",
+          "tg": 0,
+          "count": 53300
+        },
+        {
+          "type": "cav",
+          "tier": "T7",
+          "tg": 0,
+          "count": 19500
+        },
+        {
+          "type": "arc",
+          "tier": "T7",
+          "tg": 0,
+          "count": 32100
+        }
+      ],
+      "maximizePersonal": false,
+      "online": true,
+      "notes": "",
+      "updatedAt": 1764700000000
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+rules_version = '2';
+
+// Firestore security rules for the Viking Vengeance planner. Deploy: `firebase deploy --only firestore:rules`
+// (or paste into Firebase console -> Firestore -> Rules). See docs/SETUP.md.
+//
+// Layout
+//   events/{eventId}                      public read; admin write
+//   events/{eventId}/players/{playerId}   public read; create/update/delete while the event is 'open' with PIN proof; admin always
+//   events/{eventId}/pins/{playerId}      { pinHash, proof, ts } — never publicly readable (admin read only)
+//   events/{eventId}/allocations/latest   public read; admin write
+//   admins/{uid}                          the user may read their own doc; create these docs by hand in the console
+//
+// PIN scheme (soft protection — read this):
+//   pins/{playerId}.pinHash = SHA-256(eventId:name:pin), computed in the browser. To change a player doc without
+//   being admin, the same write batch must rewrite pins/{playerId} with `proof` == the stored pinHash and
+//   ts == request.time; the player write checks that this happened (getAfter(...).ts == request.time).
+//   Limits: the PIN is only 4 digits, so anyone willing to script up to 10,000 write attempts against one entry
+//   can guess it (there is no rate limiting in rules); and anyone can register entries under any name.
+//   It stops casual/accidental edits of other people's entries, not a determined attacker. Admins can fix anything.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function eventPath(eventId) { return /databases/$(database)/documents/events/$(eventId); }
+    function playerPath(eventId, playerId) { return /databases/$(database)/documents/events/$(eventId)/players/$(playerId); }
+    function pinsPath(eventId, playerId) { return /databases/$(database)/documents/events/$(eventId)/pins/$(playerId); }
+    function eventOpen(eventId) {
+      return exists(eventPath(eventId)) && get(eventPath(eventId)).data.status == 'open';
+    }
+    // The pins doc of this player was (re)written in this same batch, which pins rules only allow with the right PIN.
+    function pinProvedInThisWrite(eventId, playerId) {
+      return existsAfter(pinsPath(eventId, playerId)) && getAfter(pinsPath(eventId, playerId)).data.ts == request.time;
+    }
+
+    function isInt(v, lo, hiExclusive) { return v is int && v >= lo && v < hiExclusive; }
+    function optBool(d, k) { return !(k in d) || d[k] is bool; }
+
+    function validRow(r) {
+      return r is map && r.keys().hasOnly(['type', 'tier', 'tg', 'count']) && r.keys().hasAll(['type', 'tier', 'count'])
+        && r.type in ['inf', 'cav', 'arc']
+        && r.tier in ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11']
+        && (!('tg' in r) || isInt(r.tg, 0, 9))
+        && isInt(r.count, 0, 100000000);
+    }
+    function rowOk(t, i) { return t.size() <= i || validRow(t[i]); }
+    function validTroops(t) {
+      return t is list && t.size() <= 40 &&
+        rowOk(t, 0) &&
+        rowOk(t, 1) &&
+        rowOk(t, 2) &&
+        rowOk(t, 3) &&
+        rowOk(t, 4) &&
+        rowOk(t, 5) &&
+        rowOk(t, 6) &&
+        rowOk(t, 7) &&
+        rowOk(t, 8) &&
+        rowOk(t, 9) &&
+        rowOk(t, 10) &&
+        rowOk(t, 11) &&
+        rowOk(t, 12) &&
+        rowOk(t, 13) &&
+        rowOk(t, 14) &&
+        rowOk(t, 15) &&
+        rowOk(t, 16) &&
+        rowOk(t, 17) &&
+        rowOk(t, 18) &&
+        rowOk(t, 19) &&
+        rowOk(t, 20) &&
+        rowOk(t, 21) &&
+        rowOk(t, 22) &&
+        rowOk(t, 23) &&
+        rowOk(t, 24) &&
+        rowOk(t, 25) &&
+        rowOk(t, 26) &&
+        rowOk(t, 27) &&
+        rowOk(t, 28) &&
+        rowOk(t, 29) &&
+        rowOk(t, 30) &&
+        rowOk(t, 31) &&
+        rowOk(t, 32) &&
+        rowOk(t, 33) &&
+        rowOk(t, 34) &&
+        rowOk(t, 35) &&
+        rowOk(t, 36) &&
+        rowOk(t, 37) &&
+        rowOk(t, 38) &&
+        rowOk(t, 39);
+    }
+    function typeMap(m) { return m is map && m.keys().hasOnly(['inf', 'cav', 'arc']); }
+    function validProfile(p) {
+      return p == null || (p is map
+        && p.keys().hasOnly(['stats', 'heroes', 'heroGear', 'source', 'updatedAt'])
+        && (!('stats' in p) || typeMap(p.stats))
+        && (!('heroes' in p) || typeMap(p.heroes))
+        && (!('heroGear' in p) || typeMap(p.heroGear))
+        && (!('source' in p) || p.source in ['ocr', 'manual'])
+        && (!('updatedAt' in p) || p.updatedAt is number));
+    }
+    function validPlayer(d, playerId) {
+      return d.keys().hasOnly(['id', 'name', 'marchQueue', 'marchSize', 'troops', 'online', 'maximizePersonal',
+                               'cityCap', 'hqEligible', 'profile', 'notes', 'updatedAt'])
+        && d.keys().hasAll(['id', 'name', 'marchQueue', 'marchSize', 'troops', 'updatedAt'])
+        && d.id == playerId
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && isInt(d.marchQueue, 1, 7)
+        && isInt(d.marchSize, 0, 100000000)
+        && validTroops(d.troops)
+        && optBool(d, 'online') && optBool(d, 'maximizePersonal') && optBool(d, 'hqEligible')
+        && (!('cityCap' in d) || isInt(d.cityCap, 0, 100000000))
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 500))
+        && (!('profile' in d) || validProfile(d.profile))
+        && d.updatedAt is number;
+    }
+    function validPinDoc(d) {
+      return d.keys().hasOnly(['pinHash', 'proof', 'ts']) && d.keys().hasAll(['pinHash', 'proof', 'ts'])
+        && d.pinHash is string && d.pinHash.size() == 64
+        && d.proof is string && d.proof.size() == 64
+        && d.ts == request.time;
+    }
+    function validEvent(d) {
+      return d.keys().hasOnly(['title', 'difficulty', 'startsAt', 'status', 'assumptions', 'createdAt'])
+        && d.title is string && d.title.size() <= 120
+        && isInt(d.difficulty, 1, 21)
+        && d.startsAt is number
+        && d.status in ['open', 'locked', 'optimized', 'done']
+        && d.assumptions is map
+        && d.createdAt is number;
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false; // add admins by hand in the Firebase console
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validEvent(request.resource.data);
+      allow delete: if isAdmin();
+
+      match /players/{playerId} {
+        allow read: if true;
+        allow create, update: if validPlayer(request.resource.data, playerId) && (
+          isAdmin() || (eventOpen(eventId) && pinProvedInThisWrite(eventId, playerId)));
+        allow delete: if isAdmin() || (eventOpen(eventId) && pinProvedInThisWrite(eventId, playerId));
+      }
+
+      match /pins/{playerId} {
+        allow read: if isAdmin();
+        // New registration: written together with a NEW player doc.
+        allow create: if isAdmin() || (
+          eventOpen(eventId) && validPinDoc(request.resource.data)
+          && request.resource.data.proof == request.resource.data.pinHash
+          && !exists(playerPath(eventId, playerId)) && existsAfter(playerPath(eventId, playerId)));
+        // Proof of PIN: `proof` must equal the stored hash (pinHash may be replaced to change the PIN/name).
+        allow update: if isAdmin() || (
+          validPinDoc(request.resource.data) && request.resource.data.proof == resource.data.pinHash);
+        allow delete: if isAdmin();
+      }
+
+      match /allocations/{allocId} {
+        allow read: if true;
+        allow create, update: if isAdmin() && allocId == 'latest'
+          && request.resource.data.data is string && request.resource.data.data.size() < 1000000;
+        allow delete: if isAdmin();
+      }
+    }
+  }
+}

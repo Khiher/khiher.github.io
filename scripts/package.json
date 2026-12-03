@@ -1,0 +1,12 @@
+{
+  "name": "kingshot-alliance-helper-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled jobs for the Viking Vengeance planner (run by .github/workflows/auto-optimize.yml).",
+  "scripts": {
+    "auto-optimize": "node auto-optimize.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "file": "balanced-30.json",
+    "title": "Balanced mid alliance (30 players)",
+    "description": "30 players, 4 strong T10 / 12 mid T9 / 14 small T7–T8, ~70% with battle-report profiles, ~70% online, a few personal-points players.",
+    "difficulty": 8
+  },
+  {
+    "file": "whale-heavy.json",
+    "title": "Whale-heavy (4 whales + 20 small)",
+    "description": "4 whales with 2–4M T10/T11 TrueGold troops (6 × 240–300k marches, so 0.7–2.2M of their troops cannot be deployed) and 20 small players (50–260k, T6–T8).",
+    "difficulty": 12
+  },
+  {
+    "file": "weak-alliance.json",
+    "title": "Weak alliance (20 small players)",
+    "description": "20 low-power players (T5–T8, 50–300k troops, 2–4 marches of 25–60k), about half online, difficulty 6.",
+    "difficulty": 6
+  },
+  {
+    "file": "all-personal.json",
+    "title": "Everyone wants personal points (15 players)",
+    "description": "15 players (3 strong, 6 mid, 6 small), every one with \"prioritize my personal points\" on.",
+    "difficulty": 8
+  },
+  {
+    "file": "offline-mix.json",
+    "title": "Half the alliance offline",
+    "description": "24 players, exactly half online. assumeAllOnline is false, so Hero waves 7/14/17 only hit the 12 online cities.",
+    "difficulty": 10
+  },
+  {
+    "file": "no-profiles.json",
+    "title": "Nobody uploaded a battle report",
+    "description": "25 players, a normal mix of strengths, but no profiles at all: every city is planned with 0% stats and no Guard Station heroes (worst case).",
+    "difficulty": 8
+  },
+  {
+    "file": "edge-cases.json",
+    "title": "Edge cases",
+    "description": "Odd inputs: 0 troops, marchQueue 1 with 3M troops, marchSize 0, duplicate names, cityCap 5000, strongest player not HQ-eligible, marchQueue 8 in the data, archer-only and infantry-only players, T1 troops, T11 TG8.",
+    "difficulty": 8
+  },
+  {
+    "file": "hq-stress.json",
+    "title": "HQ stress (8 HQ-eligible marches, difficulty 18)",
+    "description": "16 players but only 4 are HQ-eligible, with 3 + 2 + 2 + 1 = 8 marches, at difficulty 18 (T10-tier Vikings, 2.5–7M troops per late wave).",
+    "difficulty": 18
+  },
+  {
+    "file": "difficulty-ladder.json",
+    "title": "Difficulty ladder (25 players, sweep 1–20)",
+    "description": "One 25-player alliance meant to be planned at difficulties 1, 5, 10, 15 and 20 (stored at 10; scripts/diagnose.mjs sweeps automatically).",
+    "difficulty": 10
+  }
+]
