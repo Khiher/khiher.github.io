@@ -378,9 +378,13 @@ export async function createFirebaseBackend(config, sdkVersion = FIREBASE_SDK_VE
     adminCache = { uid: u.uid, value };
     return value;
   }
-  const wrap = async fn => {
+  // Reads (events, players, plans) are public in firestore.rules, so a denied read means the rules
+  // were never published; say that instead of blaming the PIN.
+  const RULES_MSG = 'The planner database is refusing to load data. Officers: publish firestore.rules in the Firebase console (Firestore → Rules), see docs/SETUP.md.';
+  const wrap = async (fn, { read = false } = {}) => {
     try { return await fn(); } catch (e) {
       if (e instanceof StoreError) throw e;
+      if (e?.code === 'permission-denied' && read) throw new StoreError('permission-denied', RULES_MSG);
       if (e?.code === 'permission-denied') throw new StoreError('permission-denied', 'Not allowed (wrong PIN, registration closed, or not an admin).');
       throw new StoreError(e?.code || 'error', e?.message || String(e));
     }
@@ -393,10 +397,10 @@ export async function createFirebaseBackend(config, sdkVersion = FIREBASE_SDK_VE
       return wrap(async () => {
         const snap = await fs.getDocs(fs.collection(db, 'events'));
         return snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => b.startsAt - a.startsAt);
-      });
+      }, { read: true });
     },
     async getEvent(id) {
-      return wrap(async () => { const d = await fs.getDoc(evRef(id)); return d.exists() ? { id, ...d.data() } : null; });
+      return wrap(async () => { const d = await fs.getDoc(evRef(id)); return d.exists() ? { id, ...d.data() } : null; }, { read: true });
     },
     async createEvent(e) {
       return wrap(async () => {
@@ -436,10 +440,10 @@ export async function createFirebaseBackend(config, sdkVersion = FIREBASE_SDK_VE
       return wrap(async () => {
         const snap = await fs.getDocs(fs.collection(db, 'events', eventId, 'players'));
         return snap.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.name.localeCompare(b.name));
-      });
+      }, { read: true });
     },
     async getPlayer(eventId, playerId) {
-      return wrap(async () => { const d = await fs.getDoc(plRef(eventId, playerId)); return d.exists() ? { ...d.data(), id: d.id } : null; });
+      return wrap(async () => { const d = await fs.getDoc(plRef(eventId, playerId)); return d.exists() ? { ...d.data(), id: d.id } : null; }, { read: true });
     },
     async upsertPlayer(eventId, player, { pinHash = null, newPinHash = null } = {}) {
       return wrap(async () => {
@@ -492,7 +496,7 @@ export async function createFirebaseBackend(config, sdkVersion = FIREBASE_SDK_VE
       return wrap(() => fs.setDoc(alRef(eventId), encodeAllocation(eventId, alloc)));
     },
     async getAllocation(eventId) {
-      return wrap(async () => { const d = await fs.getDoc(alRef(eventId)); return d.exists() ? decodeAllocation(d.data()) : null; });
+      return wrap(async () => { const d = await fs.getDoc(alRef(eventId)); return d.exists() ? decodeAllocation(d.data()) : null; }, { read: true });
     },
     onEventChange(eventId, cb) {
       const state = { event: undefined, players: undefined, allocation: undefined };

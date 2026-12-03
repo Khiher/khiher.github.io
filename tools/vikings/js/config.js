@@ -5,8 +5,8 @@
 // e.g. { apiKey: "...", authDomain: "xxx.firebaseapp.com", projectId: "xxx", storageBucket: "...",
 //        messagingSenderId: "...", appId: "..." }
 // The web config is not a secret (security comes from firestore.rules). See docs/SETUP.md.
-// While it is null the planner runs in DEMO MODE: everything is stored in this browser's localStorage only.
-const firebaseConfig = {
+// Set it to null to run in DEMO MODE: everything is stored in this browser's localStorage only.
+export const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAPHu-47SXkY7bCVDsllXfZcQhVBM0KqIo",
   authDomain: "fan-planner.firebaseapp.com",
   projectId: "fan-planner",
