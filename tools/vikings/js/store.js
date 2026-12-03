@@ -540,7 +540,21 @@ export function backend() {
   }
   return backendPromise;
 }
-const call = name => async (...args) => (await backend())[name](...args);
+// Firestore retries forever when the database is missing or unreachable, which would leave the pages on
+// "Loading…". Give up after a while with a message that says what to check.
+export const CALL_TIMEOUT_MS = 20000;
+const NO_TIMEOUT = new Set(['onEventChange', 'adminSignOut']);
+function withTimeout(promise, name) {
+  if (!FIREBASE_CONFIG || NO_TIMEOUT.has(name) || !(promise instanceof Promise)) return promise;
+  let t;
+  const timer = new Promise((_, reject) => {
+    t = setTimeout(() => reject(new Error(
+      `The planner database did not respond (${name}). Check your internet connection. ` +
+      'Officers: make sure the Firestore database is created in the Firebase console (docs/SETUP.md, step 1).')), CALL_TIMEOUT_MS);
+  });
+  return Promise.race([promise, timer]).finally(() => clearTimeout(t));
+}
+const call = name => async (...args) => withTimeout((await backend())[name](...args), name);
 
 export const listEvents = call('listEvents');
 export const getEvent = call('getEvent');

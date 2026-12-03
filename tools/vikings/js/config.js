@@ -6,7 +6,14 @@
 //        messagingSenderId: "...", appId: "..." }
 // The web config is not a secret (security comes from firestore.rules). See docs/SETUP.md.
 // While it is null the planner runs in DEMO MODE: everything is stored in this browser's localStorage only.
-export const FIREBASE_CONFIG = null; // paste your Firebase web config here
+const firebaseConfig = {
+  apiKey: "AIzaSyAPHu-47SXkY7bCVDsllXfZcQhVBM0KqIo",
+  authDomain: "fan-planner.firebaseapp.com",
+  projectId: "fan-planner",
+  storageBucket: "fan-planner.firebasestorage.app",
+  messagingSenderId: "491376523580",
+  appId: "1:491376523580:web:d6589319a143e02dc30639"
+};
 
 // Node-safe fallback only. The pages import ALLIANCE_NAME from assets/js/site.js (the single place to edit it);
 // it can't be re-exported here because site.js touches `document` on import (config.js is also used by Node tests).
